@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Providers;
+
+use Carbon\CarbonInterval;
+use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Passport;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        //this is use for expirn token
+        Passport::tokensExpireIn(CarbonInterval::day(15));
+        //refrsh token
+        Passport::refreshTokensExpireIn(CarbonInterval::day(30));
+        //personal access token
+        Passport::personalAccessTokensExpireIn(CarbonInterval::months(6));
+
+        /*
+        |--------------------------------------------------------------------------
+        | Passport OAuth2 Scopes
+        |--------------------------------------------------------------------------
+        */
+        Passport::tokensCan([
+
+            // Admin permissions
+            'admin:manage' => 'Manage all system features',
+
+            // Customer permissions
+            'users:profile' => 'Manage own profile',
+            'products:read' => 'View products',
+            'categories:read' => 'View categories',
+            'orders:read' => 'View own orders',
+            'orders:create' => 'Create orders',
+            'orders:update' => 'Update own orders',
+            'payments:read' => 'View own payments',
+        ]);
+    }
+}
