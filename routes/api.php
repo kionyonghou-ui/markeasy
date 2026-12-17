@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AuthadminController;
+use App\Http\Controllers\Users\AuthController;
 use App\Http\Controllers\Users\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,8 +19,8 @@ Route::middleware(['authAdmin:admin'])->prefix('admin')->group(function (){
 
 });
 
-Route::prefix('auth/custoemr')->group(function (){
-    Route::post('login')->name('login');
+Route::prefix('auth/customer')->group(function (){
+    Route::post('login',[AuthController::class, 'login'])->name('login');
 });
 //user route
 Route::middleware(['authUsers:user'])->prefix('customer')->group(function (){

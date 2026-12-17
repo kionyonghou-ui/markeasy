@@ -16,6 +16,6 @@ class AuthUsers {
         'message' => 'Unauthencated users',
       ],404);
     }
-    return $request($next);
+    return $next($request);
   }
 }

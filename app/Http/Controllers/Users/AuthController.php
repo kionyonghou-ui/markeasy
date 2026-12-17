@@ -53,12 +53,12 @@ class AuthController extends Controller
       'password' => 'required|string|min:8'
     ]);
 
-    $users = User::where($vaild['email'], 'email')->first();
+    $users = User::where('email', $vaild['email'])->first();
 
-    if(!$users)
+    if(! $users)
     {
       return response()->json([
-        'message' => 'Not found'
+        'message' => 'Invaild email or password'
       ],404);
     }
 

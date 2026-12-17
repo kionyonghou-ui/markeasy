@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         //this is use for expirn token
         Passport::tokensExpireIn(CarbonInterval::day(15));
-        //refrsh token
+        //refresh token
         Passport::refreshTokensExpireIn(CarbonInterval::day(30));
         //personal access token
         Passport::personalAccessTokensExpireIn(CarbonInterval::months(6));
