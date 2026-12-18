@@ -25,7 +25,7 @@ class AuthadminController extends Controller
       'email' => $vaild['email'],
       'passowrd' => Hash::make($vaild['passowrd']),
       'dob' => $vaild['dob'],
-      'super_admin' => true,
+      'super_admin' => false,
     ]);
     //upload image
     if($request->hasFile('image'))
@@ -70,5 +70,20 @@ class AuthadminController extends Controller
       'access_token' => $token,
       'type_token' => 'Barer'
     ],201);
+  }
+
+  public function logout(Request $request)
+  {
+    $user = $request->user('admin');
+    //get curent access token
+    $token = $user->token();
+    //revoke access token
+    $token->revoke();
+    /// Revoke related refresh token
+    $token->refreshToken?->revoke();
+    return response()->json([
+      'success' => true,
+      'message' => 'Admin logged out success',
+    ],200);
   }
 }

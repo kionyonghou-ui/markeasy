@@ -41,7 +41,7 @@ return [
     'guards' => [
         'user' => [
             'driver' => 'passport',
-            'provider' => 'users',
+            'provider' => 'user',
         ],
         'admin' => [
             'driver' => 'passport',
@@ -67,7 +67,7 @@ return [
     */
 
     'providers' => [
-        'users' => [
+        'user' => [
             'driver' => 'eloquent',
             'model' => User::class,
         ],

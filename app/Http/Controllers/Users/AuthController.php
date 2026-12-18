@@ -53,7 +53,7 @@ class AuthController extends Controller
       'password' => 'required|string|min:8'
     ]);
 
-    $users = User::where('email', $vaild['email'])->first();
+    $users = User::where('email' , $vaild['email'])->first();
 
     if(! $users)
     {
@@ -62,14 +62,14 @@ class AuthController extends Controller
       ],404);
     }
 
-    if(! Hash::check($vaild['password'], $users->password))
+    if(! Hash::check($vaild['password'] , $users->password))
     {
       return response()->json([
         'message' => 'Invaild password'
       ],404);
     }
 
-    $token = $users->createToken('users access token',['users'])->accessToken;
+    $token = $users->createToken('users access token')->accessToken;
 
     return response()->json([
       'message' => 'Customer login account success',

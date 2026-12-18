@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
@@ -27,21 +28,28 @@ class Admin extends Authenticatable implements HasMedia
         'passowrd'
     ];
 
-    public function roles()
+    public function roles(): BelongsToMany
     {
-        return $this->belongsToMany(Roles::class, 'roles_admin');
+        return $this->belongsToMany(Roles::class, 'roles_admin','admin_id', 'role_id');
     }
 
     //use for check of admin
     public function hasPermissions(string $permission): bool
     {
-        if($this->super_admin)
-        {
-            return true;
-        }
+        // if($this->super_admin)
+        // {
+        //     return true;
+        // }
         return $this->roles()->whereHas('permissions', function ($query) use ($permission){
             $query->where('name', $permission);
-        })->exist();
+        })->exists();
+    }
+
+    public function hasRole(string $role): bool
+    {
+        return $this->roles()
+            ->where('name', $role)
+            ->exists();
     }
 
     public function registerMediaCollections(): void

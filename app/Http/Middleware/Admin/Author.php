@@ -22,7 +22,7 @@ class Author
         }
 
         // Check permission
-        if (!$admin->hasPermissions($permission)) {
+        if (! $admin->hasPermissions($permission)) {
             return response()->json([
                 'message' => 'Admin has no permission',
             ], 403);
